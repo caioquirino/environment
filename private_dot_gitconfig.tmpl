@@ -38,7 +38,7 @@
 [user]
 	signingkey = {{onepasswordRead "op://Private/Github OS/public key"}}
 	name = {{ .name }}
-	email = {{ .email }}
+	email = 3126925+caioquirino@users.noreply.github.com
 [push]
 	autoSetupRemote = true
 [pull]
@@ -78,3 +78,10 @@
 	file-style = bold yellow ul
 	file-decoration-style = none
 
+
+{{ if .companyDevice -}}
+# Work repositories use the work email (chezmoi's "email" prompt); everything else uses the personal identity above.
+# Keep this last so it overrides [user].
+[includeIf "gitdir:~/github/huspy/"]
+	path = ~/.config/git/work.gitconfig
+{{ end -}}
