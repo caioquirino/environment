@@ -8,6 +8,13 @@ set -e
 ID=""
 [ -r /etc/os-release ] && ID=$(. /etc/os-release && echo "$ID")
 
+# Arch derivatives (CachyOS, EndeavourOS, ...) share the Arch setup
+if [ -r /etc/os-release ]; then
+    case " $(. /etc/os-release && echo "${ID_LIKE:-}") " in
+    *" arch "*) ID="arch" ;;
+    esac
+fi
+
 # if WSL2 is detected, set variable IS_WSL2 to true
 if uname -r | grep -q "WSL2"; then
     IS_WSL2=true

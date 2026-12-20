@@ -6,8 +6,11 @@ set -e
 
 {{ if (and (eq .osid "linux-arch") (eq .wsl "false") ) -}}
 
+{{ if .companyDevice -}}
+# zerotier-one is only installed on company devices
 sudo systemctl enable zerotier-one
 sudo systemctl start zerotier-one
+{{ end -}}
 
 sudo groupadd docker || true
 sudo usermod -aG docker $USER || true

@@ -5,7 +5,12 @@
 {{- $os := .chezmoi.os -}}
 {{- $osid := .chezmoi.os -}}
 {{- if hasKey .chezmoi.osRelease "id" -}}
-{{-   $osid = printf "%s-%s" .chezmoi.os .chezmoi.osRelease.id -}}
+{{-   $distro := .chezmoi.osRelease.id -}}
+{{- /* Arch derivatives (CachyOS, EndeavourOS, ...) share the Arch setup */ -}}
+{{-   if has "arch" (splitList " " (get .chezmoi.osRelease "idLike" | toString)) -}}
+{{-     $distro = "arch" -}}
+{{-   end -}}
+{{-   $osid = printf "%s-%s" .chezmoi.os $distro -}}
 {{- end -}}
 
 
@@ -15,7 +20,7 @@
 {{ if eq .chezmoi.os "linux" }}
 {{   if (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
 {{-   $wsl = true -}}
-{{-   $osid_extended = printf "%s-%s-wsl2" .chezmoi.os .chezmoi.osRelease.id -}}
+{{-   $osid_extended = printf "%s-wsl2" $osid -}}
 {{-   $windowsUser = output "powershell.exe" "-NoProfile" "-Command" "$env:USERNAME" | trim -}}
 {{-   if not $windowsUser -}}
 {{-     $windowsUser = output "cmd.exe" "/c" "echo %USERNAME%" | trim -}}
