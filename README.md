@@ -1,11 +1,14 @@
 # My environment config
 
-Configure 1password to integrate with 1password-cli
+On a new machine, download `setup.sh` from this repo's GitHub page and run it:
 
 ```sh
-chezmoi init git@github.com:caioquirino/environment.git
-chezmoi apply
+bash setup.sh
 ```
+
+It installs 1Password, its CLI and chezmoi, walks you through the manual
+1Password steps, then clones this repo and applies it. It is safe to re-run.
+Use `bash setup.sh --check` to only see what is missing.
 
 ## Chezmoi files
 
