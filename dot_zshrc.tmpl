@@ -11,6 +11,13 @@ for _zshrc_f in ~/.config/zshrc/*(N.) ~/.config/zshrc/custom/*(N.); do
   source "$_zshrc_f"
 done
 unset _zshrc_f
+
+# Machine-local drop-ins, not tracked by chezmoi: ~/.config/shell/local.d/*.sh
+# (shared with bash; see ~/.config/shell/local.d/README.md).
+for _shell_local_f in ~/.config/shell/local.d/*.sh(N.); do
+  source "$_shell_local_f"
+done
+unset _shell_local_f
 {{ if .companyDevice }}
 # huspy-cli-tools: lazy CodeArtifact auth for mvn/gradle
 [[ -s "$HOME/.local/bin/codeartifact-lazy.sh" ]] && source "$HOME/.local/bin/codeartifact-lazy.sh"

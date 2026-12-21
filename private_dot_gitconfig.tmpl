@@ -59,7 +59,7 @@
 	sort = -committerdate
 
 
-{{ if ( and (eq $os "linux") (eq $isWsl "true")) -}}
+{{ if or ( and (eq $os "linux") (eq $isWsl "true")) (lookPath "gh") -}}
 [credential "https://github.com"]
 	helper =
 	helper = !/usr/bin/gh auth git-credential
