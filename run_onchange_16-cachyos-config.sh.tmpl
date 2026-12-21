@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+
+{{ if (and (eq .osid "linux-arch") (eq .wsl "false") (eq (get . "useCachyos" | toString) "true")) -}}
+# System files and services for the CachyOS tuning. Re-runs when they change.
+# scx_loader config hash: {{ include "system/scx_loader.toml" | sha256sum }}
+# service list hash: {{ include ".chezmoidata/cachyos.yaml" | sha256sum }}
+sudo install -Dm644 "{{ .chezmoi.sourceDir }}/system/scx_loader.toml" /etc/scx_loader/config.toml
+
+sudo systemctl enable --now {{ .cachyos.services | join " " }}
+if compgen -G "/sys/class/power_supply/BAT*" >/dev/null; then
+  sudo systemctl enable --now {{ .cachyos.laptopServices | join " " }}
+fi
+{{ end -}}

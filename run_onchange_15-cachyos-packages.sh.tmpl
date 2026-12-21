@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+{{ if (and (eq .osid "linux-arch") (eq .wsl "false") (eq (get . "useCachyos" | toString) "true")) -}}
+# CachyOS tuning packages. Re-runs when the package lists change.
+# cachyos data hash: {{ include ".chezmoidata/cachyos.yaml" | sha256sum }}
+sudo pacman -S --needed --noconfirm {{ .cachyos.pacman | join " " }}
+
+# Keep these out of the orphan list (see .chezmoidata/cachyos.yaml).
+installed=()
+for pkg in {{ .cachyos.keep | join " " }}; do
+  pacman -Qq "$pkg" >/dev/null 2>&1 && installed+=("$pkg")
+done
+if [ "${#installed[@]}" -gt 0 ]; then
+  sudo pacman -D --asexplicit "${installed[@]}"
+fi
+{{ end -}}

@@ -28,10 +28,23 @@
 {{   end }}
 {{ end }}
 
+{{- /* CachyOS repos and tuning: opt-in, defaults to yes where CachyOS is already present */ -}}
+{{- $useCachyos := false -}}
+{{- if and (eq .chezmoi.os "linux") (not $wsl) -}}
+{{-   $cachyosDefault := false -}}
+{{-   if eq (get .chezmoi.osRelease "id" | toString) "cachyos" -}}
+{{-     $cachyosDefault = true -}}
+{{-   else if eq (output "sh" "-c" "grep -qs '^\\[cachyos' /etc/pacman.conf && echo yes || echo no" | trim) "yes" -}}
+{{-     $cachyosDefault = true -}}
+{{-   end -}}
+{{-   $useCachyos = promptBoolOnce . "useCachyos" "Use CachyOS repos and tuning" $cachyosDefault -}}
+{{- end }}
+
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}
     companyDevice = {{ $companyDevice }}
+    useCachyos = {{ $useCachyos }}
     os = {{ $os | quote }}
     osid = {{ $osid | quote }}
     osidExtended = {{ $osid_extended | quote }}

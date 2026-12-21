@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+{{ if (and (eq .osid "linux-arch") (eq .wsl "false") (eq (get . "useCachyos" | toString) "true")) -}}
+# Add the CachyOS repositories using CachyOS's official installer. It imports
+# their signing key, installs the keyring and mirrorlists, picks the right
+# x86-64 level and backs up /etc/pacman.conf. It asks for confirmation (and
+# runs a full pacman -Syu), so run `chezmoi apply` from an interactive shell.
+if grep -qs '^\[cachyos' /etc/pacman.conf; then
+  echo "CachyOS repositories already configured"
+  exit 0
+fi
+
+command -v gawk >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm gawk
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+curl -fsSL https://mirror.cachyos.org/cachyos-repo.tar.xz -o "$tmp/cachyos-repo.tar.xz"
+tar -xf "$tmp/cachyos-repo.tar.xz" -C "$tmp"
+cd "$tmp/cachyos-repo"
+sudo ./cachyos-repo.sh --install
+{{ end -}}

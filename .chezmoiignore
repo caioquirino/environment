@@ -1,8 +1,12 @@
 # Repo-only files, not copied to $HOME
 setup.sh
+README.md
 
 # Nautilus launchers are hidden in favour of Dolphin; only apply where Dolphin exists
 {{ if not (lookPath "dolphin") -}}
 .local/share/applications/org.gnome.Nautilus.desktop
 .local/share/applications/nautilus-autorun-software.desktop
 {{ end -}}
+
+# Files installed by run_ scripts into /etc, not copied to $HOME
+system

@@ -1,0 +1,35 @@
+# CachyOS repos and tuning. Applied only on native Arch machines where the
+# useCachyos flag is true (see .chezmoi.toml.tmpl).
+cachyos:
+  # Installed once the CachyOS repos are configured.
+  pacman:
+    - "cachyos-settings"   # sysctl, udev, zram, systemd tuning
+    - "cachyos-hooks"
+    - "scx-scheds"         # sched_ext CPU schedulers
+    - "scx-tools"          # scx_loader and scxctl
+    - "ananicy-cpp"        # per-process nice/ioclass rules
+    - "tlp"                # battery power management (laptops)
+  # Installed as dependencies of packages that were later removed. Marking them
+  # explicit stops `pacman -Qdtq` from offering them as orphans.
+  keep:
+    - "podman"
+    - "netavark"
+    - "aardvark-dns"
+    - "passt"
+    - "conmon"
+    - "catatonit"
+    - "containers-common"
+    - "dkms"
+    - "just"
+    - "grim"
+    - "git-lfs"
+    - "lxc"
+    - "ntfs-3g"
+    - "rocm-opencl-runtime"
+    - "rocm-opencl-sdk"
+  services:
+    - "ananicy-cpp.service"
+    - "scx_loader.service"
+  # Only enabled when the machine has a battery.
+  laptopServices:
+    - "tlp.service"
