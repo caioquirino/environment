@@ -1,8 +1,10 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Claude Code owns this file; only the statusLine key is managed here. */ -}}
+{{- /* Claude Code owns this file; only statusLine and one env key are managed here. */ -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin | trim -}}
 {{-   $settings = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $settings = setValueAtPath "statusLine" (dict "type" "command" "command" "ccstatusline" "padding" 0) $settings -}}
+{{- /* Kitty is not auto-detected as image-capable (TERM_PROGRAM is unset), so force inline terminal images. */ -}}
+{{- $settings = setValueAtPath "env.CLAUDE_CODE_FORCE_TERMINAL_IMAGES" "1" $settings -}}
 {{- toPrettyJson $settings }}
