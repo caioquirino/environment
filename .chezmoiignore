@@ -10,3 +10,8 @@ README.md
 
 # Files installed by run_ scripts into /etc, not copied to $HOME
 system
+
+# KWin scripts only make sense on KDE Plasma
+{{ if not (lookPath "kwriteconfig6") -}}
+.local/share/kwin
+{{ end -}}

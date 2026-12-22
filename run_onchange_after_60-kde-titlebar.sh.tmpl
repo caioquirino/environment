@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+{{ if and (eq .chezmoi.os "linux") (lookPath "kwriteconfig6") -}}
+# Titlebar: Keep Above button, plus a Keep Below button repurposed as an opacity
+# toggle (also Meta+O) by the opacitytoggle KWin script. Re-runs when it changes.
+# script hash: {{ include "dot_local/share/kwin/scripts/opacitytoggle/contents/code/main.js" | sha256sum }}
+kwriteconfig6 --file kwinrc --group Plugins --key opacitytoggleEnabled true
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key ButtonsOnRight FBHIAX
+
+# Reload in the running session, if there is one.
+if command -v qdbus6 >/dev/null && qdbus6 org.kde.KWin >/dev/null 2>&1; then
+  qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript opacitytoggle >/dev/null
+  qdbus6 org.kde.KWin /KWin reconfigure
+fi
+{{ end -}}

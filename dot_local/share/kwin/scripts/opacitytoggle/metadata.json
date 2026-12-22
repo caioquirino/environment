@@ -1,0 +1,6 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": { "Id": "opacitytoggle", "Name": "Opacity Toggle" },
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}
